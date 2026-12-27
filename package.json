@@ -1,0 +1,11 @@
+{
+    "name": "four-chairs",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test test/council-logic.test.js",
+        "serve": "node scripts/serve.mjs",
+        "screenshot": "node scripts/screenshot.mjs"
+    }
+}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Four Chairs — one question, four points of view</title>
+        <meta
+            name="description"
+            content="Ask one real-life question and hear four distinct AI voices answer it, then leave with a single next step. Sign in with Pollinations and pay from your own balance."
+        />
+        <meta name="theme-color" content="#f6efe3" />
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+        <link rel="stylesheet" href="styles.css" />
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.54/dist/connect.js"
+        ></script>
+        <script type="module" src="app.js"></script>
+    </head>
+    <body>
+        <div class="ambient" aria-hidden="true"></div>
+
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="./" aria-label="Four Chairs home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <i class="seat seat-mara">M</i>
+                        <i class="seat seat-silas">S</i>
+                        <i class="seat seat-june">J</i>
+                        <i class="seat seat-theo">T</i>
+                    </span>
+                    <span class="brand-text">
+                        <strong>Four Chairs</strong>
+                        <small>a council for one question</small>
+                    </span>
+                </a>
+
+                <div class="connect-wrap">
+                    <polli-connect
+                        id="connect"
+                        budget="0.5"
+                        expiry="7"
+                        models="openai/gpt-5.4-nano"
+                        label="Connect Pollinations"
+                    ></polli-connect>
+                </div>
+            </div>
+        </header>
+
+        <main class="shell">
+            <section class="hero" aria-labelledby="hero-title">
+                <p class="eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    One question · four points of view
+                </p>
+                <h1 id="hero-title">
+                    Bring a question.<br />
+                    <span>Leave with a next step.</span>
+                </h1>
+                <p class="lede">
+                    Mara, Silas, June and Theo look at the same problem from
+                    different corners. Then the table writes down what it agrees
+                    on — and one thing you can actually do.
+                </p>
+                <div class="chair-line" aria-hidden="true">
+                    <span class="chair-chip tone-mara">Mara</span>
+                    <span class="chair-chip tone-silas">Silas</span>
+                    <span class="chair-chip tone-june">June</span>
+                    <span class="chair-chip tone-theo">Theo</span>
+                </div>
+            </section>
+
+            <div class="workspace">
+                <section class="card ask-card" aria-labelledby="ask-title">
+                    <div class="card-topline">
+                        <h2 id="ask-title">Your question</h2>
+                        <span id="question-count" class="counter"
+                            >0 / 280</span
+                        >
+                    </div>
+
+                    <form id="ask-form" autocomplete="off" novalidate>
+                        <label class="sr-only" for="question-input"
+                            >What would you like the council to answer?</label
+                        >
+                        <textarea
+                            id="question-input"
+                            name="question"
+                            rows="4"
+                            maxlength="280"
+                            placeholder="Should I move across the country for a job I am not sure about?"
+                            aria-describedby="form-note form-error"
+                        ></textarea>
+
+                        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+                        <div id="connect-banner" class="connect-banner" hidden>
+                            <span class="connect-mark" aria-hidden="true">✦</span>
+                            <p>
+                                <strong>Connect Pollinations first.</strong>
+                                The button above opens the consent screen. No API
+                                key to paste; your key stays in this tab.
+                            </p>
+                        </div>
+
+                        <div class="example-row">
+                            <span class="example-label">Try one</span>
+                            <div class="example-chips">
+                                <button
+                                    class="chip"
+                                    type="button"
+                                    data-example="Should I move to a new city for a job I am unsure about?"
+                                >
+                                    A cross-country move
+                                </button>
+                                <button
+                                    class="chip"
+                                    type="button"
+                                    data-example="How do I tell a close friend I need more space without hurting them?"
+                                >
+                                    A friendship boundary
+                                </button>
+                                <button
+                                    class="chip"
+                                    type="button"
+                                    data-example="Is it worth finishing a side project that nobody uses yet?"
+                                >
+                                    A stalled side project
+                                </button>
+                                <button
+                                    class="chip"
+                                    type="button"
+                                    data-example="How do I stop opening my phone every time I feel anxious?"
+                                >
+                                    A phone habit
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="ask-actions">
+                            <p id="form-note" class="form-note">
+                                One request, four answers, one synthesis. Billed
+                                to your Pollinations balance or quest credit.
+                            </p>
+                            <button id="ask-button" class="btn primary" type="submit">
+                                <span id="ask-label">Convene the council</span>
+                                <span class="btn-mark" aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="card history-card" aria-labelledby="history-title">
+                    <div class="history-topline">
+                        <h2 id="history-title">At the table before</h2>
+                        <span id="history-count" class="counter">0</span>
+                    </div>
+                    <div id="history-list" class="history-list">
+                        <p class="history-empty">
+                            Questions you ask are kept in this browser, ready
+                            for another look.
+                        </p>
+                    </div>
+                </aside>
+            </div>
+
+            <section
+                id="status-panel"
+                class="status-panel"
+                aria-live="polite"
+                hidden
+            >
+                <div class="status-seats" aria-hidden="true">
+                    <span class="seat seat-mara">M</span>
+                    <span class="seat seat-silas">S</span>
+                    <span class="seat seat-june">J</span>
+                    <span class="seat seat-theo">T</span>
+                </div>
+                <div>
+                    <p class="status-kicker">The chairs are thinking</p>
+                    <p id="status-text" class="status-text">
+                        Four different angles, one table.
+                    </p>
+                </div>
+            </section>
+
+            <section id="result" class="result" aria-live="polite" hidden>
+                <div class="result-top">
+                    <div>
+                        <p class="kicker">The question</p>
+                        <h2 id="result-question">Your question</h2>
+                    </div>
+                    <button id="share-button" class="btn ghost" type="button">
+                        Copy the table's note
+                    </button>
+                </div>
+
+                <div id="voice-grid" class="voice-grid"></div>
+
+                <div class="synthesis">
+                    <span class="synthesis-mark" aria-hidden="true">✦</span>
+                    <div>
+                        <p class="kicker">The table agrees</p>
+                        <h3 id="synthesis-headline">
+                            The table's conclusion
+                        </h3>
+                        <p id="synthesis-next" class="synthesis-next"></p>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="again-button" class="btn primary" type="button">
+                        Ask another question
+                        <span class="btn-mark" aria-hidden="true">→</span>
+                    </button>
+                    <p>Or pick a question from the shelf.</p>
+                </div>
+            </section>
+
+            <section class="how" aria-labelledby="how-title">
+                <div class="how-head">
+                    <p class="kicker">How the table works</p>
+                    <h2 id="how-title">Four angles, then one honest summary.</h2>
+                </div>
+                <div class="how-grid">
+                    <article>
+                        <span class="how-number">01</span>
+                        <h3>Ask something real</h3>
+                        <p>
+                            A decision, a conversation, a habit. One question,
+                            under 280 characters.
+                        </p>
+                    </article>
+                    <article>
+                        <span class="how-number">02</span>
+                        <h3>Hear the room</h3>
+                        <p>
+                            Each chair answers in its own voice: practical,
+                            skeptical, hopeful and long-sighted.
+                        </p>
+                    </article>
+                    <article>
+                        <span class="how-number">03</span>
+                        <h3>Take the next step</h3>
+                        <p>
+                            The synthesis names the common ground and gives you
+                            one thing to try next.
+                        </p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <p>
+                    Four Chairs runs entirely in your browser. Pollinations is
+                    the only backend.
+                </p>
+                <a
+                    class="made-with"
+                    href="https://pollinations.ai/?ref=badge"
+                    aria-label="Made with pollinations.ai"
+                >
+                    <img
+                        src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+                        alt="Made with pollinations.ai"
+                        width="168"
+                        height="28"
+                    />
+                </a>
+            </div>
+        </footer>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </body>
+</html>
