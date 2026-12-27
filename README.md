@@ -9,7 +9,7 @@ Then the table names what they agree on and suggests one thing to do next.
 
 Try it at **[four-chairs.pollinations.app](https://four-chairs.pollinations.app)**.
 
-![Four Chairs screenshot](docs/screenshot.png)
+![Four Chairs screenshot](docs/four-chairs.png)
 
 ## How it works
 
@@ -70,7 +70,7 @@ Run the tests (Node 20+):
 npm test
 ```
 
-Generate a played-state screenshot (`docs/screenshot.png`) with Playwright. The
+Generate a played-state screenshot (`docs/four-chairs.png`) with Playwright. The
 script runs the real app with a fixture council response and stubbed account
 responses, so the widget renders signed in without a secret:
 
@@ -92,7 +92,7 @@ app.js                         form state, Pollinations calls, rendering
 council-logic.js               validation, prompt, parsing and history helpers
 favicon.svg                    four-seat mark
 test/council-logic.test.js     node:test suite for the pure rules
-docs/screenshot.png            real app screenshot for the catalog listing
+docs/four-chairs.png            real app screenshot for the catalog listing
 scripts/serve.mjs              tiny local static server
 scripts/screenshot.mjs         Playwright screenshot script
 ```

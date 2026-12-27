@@ -1,4 +1,4 @@
-// Captures docs/screenshot.png with Playwright.
+// Captures docs/four-chairs.png with Playwright.
 //
 // The app runs unchanged. The council endpoint returns a fixture answer and the
 // account endpoints are stubbed so the connect widget shows its signed-in state
@@ -210,7 +210,7 @@ try {
     await page.waitForTimeout(1200);
     await mkdir(new URL("../docs/", import.meta.url), { recursive: true });
     await page.screenshot({
-        path: fileURLToPath(new URL("../docs/screenshot.png", import.meta.url)),
+        path: fileURLToPath(new URL("../docs/four-chairs.png", import.meta.url)),
         type: "png",
     });
 
